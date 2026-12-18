@@ -397,6 +397,10 @@
                 {
                     "text": "📓 Validation Report",
                     "link": "/docs/methods/validationresults"
+                },
+                {
+                    "text": "🔏 Validation Package",
+                    "link": "/docs/methods/validationpackage"
                 }
             ]
         },

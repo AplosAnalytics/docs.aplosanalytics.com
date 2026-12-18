@@ -1,6 +1,30 @@
 {
     "routes": [
         {
+            "id": "discoverSsoProviderPost",
+            "name": "Discover SSO Identity Provider",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/app/sso/discover",
+            "method_type": "POST",
+            "description": "SSO: Find the identity provider for an email domain on the login page (public, NE-2069)",
+            "auth": false,
+            "tag": "app-settings",
+            "aliases": [
+                "discoverSsoProviderPost"
+            ]
+        },
+        {
+            "id": "appConfigurationsGet",
+            "name": "Get App Configuration",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/app/configuration",
+            "method_type": "GET",
+            "description": "Application Core: Application Settings Configuration Settings API",
+            "auth": false,
+            "tag": "app-settings",
+            "aliases": [
+                "appConfigurationsGet"
+            ]
+        },
+        {
             "id": "auditConfigStatusGet",
             "name": "Get Audit Config Status",
             "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/audit-config/status",
@@ -302,6 +326,30 @@
             ]
         },
         {
+            "id": "getLoginModeGet",
+            "name": "Get deployment login mode",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/platform/login-mode",
+            "method_type": "GET",
+            "description": "Platform Admin: Get deployment login mode",
+            "auth": true,
+            "tag": "login-mode",
+            "aliases": [
+                "getLoginModeGet"
+            ]
+        },
+        {
+            "id": "putLoginModePut",
+            "name": "Set deployment login mode",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/platform/login-mode",
+            "method_type": "PUT",
+            "description": "Platform Admin: Set deployment login mode",
+            "auth": true,
+            "tag": "login-mode",
+            "aliases": [
+                "putLoginModePut"
+            ]
+        },
+        {
             "id": "getMaintenanceHistoryGet",
             "name": "Get Maintenance History",
             "path": "https://api.<tenant>.aplos-nca.com/v3/maintenance/events",
@@ -374,6 +422,66 @@
             ]
         },
         {
+            "id": "plotThemeGetDefaultGet",
+            "name": "Get Default Plot Theme",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/plot-themes/default",
+            "method_type": "GET",
+            "description": "Plot Themes: get the single default system theme (bundled, read-only).",
+            "auth": true,
+            "tag": "plot-themes",
+            "aliases": [
+                "plotThemeGetDefaultGet"
+            ]
+        },
+        {
+            "id": "plotThemeDeleteDelete",
+            "name": "plotThemeDeleteDelete",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/plot-themes/{theme-id}",
+            "method_type": "DELETE",
+            "description": "Plot Themes: delete a theme by id.",
+            "auth": true,
+            "tag": "plot-themes",
+            "aliases": [
+                "plotThemeDeleteDelete"
+            ]
+        },
+        {
+            "id": "plotThemeGetGet",
+            "name": "plotThemeGetGet",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/plot-themes/{theme-id}",
+            "method_type": "GET",
+            "description": "Plot Themes: get a single theme by id.",
+            "auth": true,
+            "tag": "plot-themes",
+            "aliases": [
+                "plotThemeGetGet"
+            ]
+        },
+        {
+            "id": "plotThemeListGet",
+            "name": "plotThemeListGet",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/plot-themes",
+            "method_type": "GET",
+            "description": "Plot Themes: list themes for the requesting scope (My/Org/System), paginated.",
+            "auth": true,
+            "tag": "plot-themes",
+            "aliases": [
+                "plotThemeListGet"
+            ]
+        },
+        {
+            "id": "plotThemeUpsertPost",
+            "name": "plotThemeUpsertPost",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/plot-themes",
+            "method_type": "POST",
+            "description": "Plot Themes: create (POST collection) or update (POST/PATCH item). Upsert routing by presence of {theme-id}.",
+            "auth": true,
+            "tag": "plot-themes",
+            "aliases": [
+                "plotThemeUpsertPost"
+            ]
+        },
+        {
             "id": "templateGetGet",
             "name": "Get Report Template",
             "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/templates/{id}",
@@ -422,6 +530,78 @@
             ]
         },
         {
+            "id": "calculationSchemaGet",
+            "name": "Get Calculation Block Schema",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/schemas/calculation",
+            "method_type": "GET",
+            "description": "Public code-driven schema endpoint: returns the 'calculation' workflow-config block JSON Schema (Block_Schema_Export), served from the analysis-engine container. Baked into the image so the served schema matches the deployed code.",
+            "auth": false,
+            "tag": "schemas",
+            "aliases": [
+                "calculationSchemaGet"
+            ]
+        },
+        {
+            "id": "customCalculationsSchemaGet",
+            "name": "Get Custom Calculations Block Schema",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/schemas/custom_calculations",
+            "method_type": "GET",
+            "description": "Public code-driven schema endpoint: returns the 'custom_calculations' workflow-config block JSON Schema (Block_Schema_Export), served from the custom-calculations container.",
+            "auth": false,
+            "tag": "schemas",
+            "aliases": [
+                "customCalculationsSchemaGet"
+            ]
+        },
+        {
+            "id": "customPlotsSchemaGet",
+            "name": "Get Custom Plots Block Schema",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/schemas/custom_plots",
+            "method_type": "GET",
+            "description": "Public code-driven schema endpoint: returns the 'custom_plots' workflow-config block JSON Schema (Block_Schema_Export), served from the custom-plots container.",
+            "auth": false,
+            "tag": "schemas",
+            "aliases": [
+                "customPlotsSchemaGet"
+            ]
+        },
+        {
+            "id": "customReportsSchemaGet",
+            "name": "Get Custom Reports Block Schema",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/schemas/custom_reports",
+            "method_type": "GET",
+            "description": "Public code-driven schema endpoint: returns the 'custom_reports' workflow-config block JSON Schema (Block_Schema_Export), served from the custom-reports container.",
+            "auth": false,
+            "tag": "schemas",
+            "aliases": [
+                "customReportsSchemaGet"
+            ]
+        },
+        {
+            "id": "customTablesSchemaGet",
+            "name": "Get Custom Tables Block Schema",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/schemas/custom_tables",
+            "method_type": "GET",
+            "description": "Public code-driven schema endpoint: returns the 'custom_tables' workflow-config block JSON Schema (Block_Schema_Export), served from the custom-tables container.",
+            "auth": false,
+            "tag": "schemas",
+            "aliases": [
+                "customTablesSchemaGet"
+            ]
+        },
+        {
+            "id": "dataCleaningSchemaGet",
+            "name": "Get Data Cleaning Block Schema",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/schemas/data_cleaning",
+            "method_type": "GET",
+            "description": "Public code-driven schema endpoint: returns the 'data_cleaning' workflow-config block JSON Schema (Block_Schema_Export), served from the data-cleaning container. Baked into the image so the served schema matches the deployed code.",
+            "auth": false,
+            "tag": "schemas",
+            "aliases": [
+                "dataCleaningSchemaGet"
+            ]
+        },
+        {
             "id": "apiDocsRedirectGet",
             "name": "API Docs Redirect",
             "path": "https://api.<tenant>.aplos-nca.com/docs",
@@ -455,6 +635,150 @@
             "tag": "site-messages",
             "aliases": [
                 "appMessagesSecureGet"
+            ]
+        },
+        {
+            "id": "adoptSsoIdentityProviderPost",
+            "name": "Adopt SSO Identity Provider",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/platform/sso/identity-providers/{provider-name}/adopt",
+            "method_type": "POST",
+            "description": "SSO: Adopt an existing identity provider into the registry; dry run by default (platform admins)",
+            "auth": true,
+            "tag": "sso-identity-providers",
+            "aliases": [
+                "adoptSsoIdentityProviderPost"
+            ]
+        },
+        {
+            "id": "checkSsoIdentityProviderPost",
+            "name": "Check SSO Identity Provider",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/sso/identity-providers/{provider-name}/check",
+            "method_type": "POST",
+            "description": "SSO (NE-1991): Check SSO Identity Provider credentials with Azure AD",
+            "auth": true,
+            "tag": "sso-identity-providers",
+            "aliases": [
+                "checkSsoIdentityProviderPost"
+            ]
+        },
+        {
+            "id": "deleteSsoIdentityProviderDelete",
+            "name": "Delete SSO Identity Provider",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/sso/identity-providers/{provider-name}",
+            "method_type": "DELETE",
+            "description": "SSO (NE-1991): Delete SSO Identity Provider",
+            "auth": true,
+            "tag": "sso-identity-providers",
+            "aliases": [
+                "deleteSsoIdentityProviderDelete"
+            ]
+        },
+        {
+            "id": "getPlatformSsoStatusGet",
+            "name": "Get Platform SSO Status",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/platform/sso/status",
+            "method_type": "GET",
+            "description": "SSO (NE-1991): Secret expiry status of every identity provider (platform admins)",
+            "auth": true,
+            "tag": "sso-identity-providers",
+            "aliases": [
+                "getPlatformSsoStatusGet"
+            ]
+        },
+        {
+            "id": "getSsoIdentityProviderGet",
+            "name": "Get SSO Identity Provider",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/sso/identity-providers/{provider-name}",
+            "method_type": "GET",
+            "description": "SSO (NE-1991): Get SSO Identity Provider",
+            "auth": true,
+            "tag": "sso-identity-providers",
+            "aliases": [
+                "getSsoIdentityProviderGet"
+            ]
+        },
+        {
+            "id": "getSsoStatusGet",
+            "name": "Get SSO Status",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/sso/status",
+            "method_type": "GET",
+            "description": "SSO (NE-1991): Secret expiry status of the tenant's identity providers",
+            "auth": true,
+            "tag": "sso-identity-providers",
+            "aliases": [
+                "getSsoStatusGet"
+            ]
+        },
+        {
+            "id": "listSsoIdentityProvidersGet",
+            "name": "List SSO Identity Providers",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/sso/identity-providers",
+            "method_type": "GET",
+            "description": "SSO (NE-1991): List SSO Identity Providers",
+            "auth": true,
+            "tag": "sso-identity-providers",
+            "aliases": [
+                "listSsoIdentityProvidersGet"
+            ]
+        },
+        {
+            "id": "listUnregisteredSsoIdentityProvidersGet",
+            "name": "List Unregistered SSO Identity Providers",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/platform/sso/unregistered-providers",
+            "method_type": "GET",
+            "description": "SSO: Identity providers on the user pool without a registry record, for adoption (platform admins)",
+            "auth": true,
+            "tag": "sso-identity-providers",
+            "aliases": [
+                "listUnregisteredSsoIdentityProvidersGet"
+            ]
+        },
+        {
+            "id": "registerSsoIdentityProviderPost",
+            "name": "Register SSO Identity Provider",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/sso/identity-providers",
+            "method_type": "POST",
+            "description": "SSO (NE-1991): Register SSO Identity Provider",
+            "auth": true,
+            "tag": "sso-identity-providers",
+            "aliases": [
+                "registerSsoIdentityProviderPost"
+            ]
+        },
+        {
+            "id": "replaceSsoIdentityProviderPost",
+            "name": "Replace SSO Identity Provider",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/platform/sso/identity-providers/{provider-name}/replace",
+            "method_type": "POST",
+            "description": "SSO: Replace an identity provider under a new name (or restore the one it replaced); dry run by default (platform admins). NE-2063",
+            "auth": true,
+            "tag": "sso-identity-providers",
+            "aliases": [
+                "replaceSsoIdentityProviderPost"
+            ]
+        },
+        {
+            "id": "rotateSsoIdentityProviderSecretPost",
+            "name": "Rotate SSO Identity Provider Secret",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/sso/identity-providers/{provider-name}/secret",
+            "method_type": "POST",
+            "description": "SSO (NE-1991): Rotate SSO Identity Provider Secret",
+            "auth": true,
+            "tag": "sso-identity-providers",
+            "aliases": [
+                "rotateSsoIdentityProviderSecretPost"
+            ]
+        },
+        {
+            "id": "updateSsoIdentityProviderPatch",
+            "name": "Update SSO Identity Provider",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/sso/identity-providers/{provider-name}",
+            "method_type": "PATCH",
+            "description": "SSO (NE-1991): Update SSO Identity Provider",
+            "auth": true,
+            "tag": "sso-identity-providers",
+            "aliases": [
+                "updateSsoIdentityProviderPatch"
             ]
         },
         {
@@ -506,6 +830,18 @@
             ]
         },
         {
+            "id": "getTenantSubscriptionEventsGet",
+            "name": "List Subscription Events",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/subscription-events",
+            "method_type": "GET",
+            "description": "Tenant: Get the subscription history (events) of a tenant. Platform admins only.",
+            "auth": true,
+            "tag": "subscriptions",
+            "aliases": [
+                "getTenantSubscriptionEventsGet"
+            ]
+        },
+        {
             "id": "getTenantSubscriptionsGet",
             "name": "List Subscriptions",
             "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/subscriptions",
@@ -515,6 +851,30 @@
             "tag": "subscriptions",
             "aliases": [
                 "getTenantSubscriptionsGet"
+            ]
+        },
+        {
+            "id": "rolloverTenantSubscriptionPost",
+            "name": "Roll Over Subscription",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/subscriptions/rollover",
+            "method_type": "POST",
+            "description": "Tenant: Roll the tenant over to its next due subscription now (platform administrators only)",
+            "auth": true,
+            "tag": "subscriptions",
+            "aliases": [
+                "rolloverTenantSubscriptionPost"
+            ]
+        },
+        {
+            "id": "scheduleNextTenantSubscriptionPost",
+            "name": "Schedule Next Subscription Period",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/subscriptions/{subscription-id}/schedule-next",
+            "method_type": "POST",
+            "description": "Tenant: Schedule the next period of a subscription (creates it pending; platform administrators only)",
+            "auth": true,
+            "tag": "subscriptions",
+            "aliases": [
+                "scheduleNextTenantSubscriptionPost"
             ]
         },
         {
@@ -542,6 +902,66 @@
             ]
         },
         {
+            "id": "roleDeleteDelete",
+            "name": "Delete Custom Role",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/roles/{role-token}",
+            "method_type": "DELETE",
+            "description": "Custom Roles: delete a custom role by token. MANAGE_ROLES-gated.",
+            "auth": true,
+            "tag": "tenant-roles",
+            "aliases": [
+                "roleDeleteDelete"
+            ]
+        },
+        {
+            "id": "roleCapabilitiesGet",
+            "name": "Discover Capabilities",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/capabilities",
+            "method_type": "GET",
+            "description": "Capability discovery: the effective role to capability map plus the registered CRUDL operations for a tenant. MANAGE_ROLES-gated.",
+            "auth": true,
+            "tag": "tenant-roles",
+            "aliases": [
+                "roleCapabilitiesGet"
+            ]
+        },
+        {
+            "id": "roleGetGet",
+            "name": "Get Custom Role",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/roles/{role-token}",
+            "method_type": "GET",
+            "description": "Custom Roles: get a single custom role by token. MANAGE_ROLES-gated.",
+            "auth": true,
+            "tag": "tenant-roles",
+            "aliases": [
+                "roleGetGet"
+            ]
+        },
+        {
+            "id": "roleListGet",
+            "name": "List Custom Roles",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/roles",
+            "method_type": "GET",
+            "description": "Custom Roles: list a tenant's custom roles, paginated. MANAGE_ROLES-gated.",
+            "auth": true,
+            "tag": "tenant-roles",
+            "aliases": [
+                "roleListGet"
+            ]
+        },
+        {
+            "id": "roleUpsertPost",
+            "name": "Upsert Custom Role",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/roles",
+            "method_type": "POST",
+            "description": "Custom Roles: create (POST collection) or update (POST item). Upsert routing by presence of {role-token}. MANAGE_ROLES-gated.",
+            "auth": true,
+            "tag": "tenant-roles",
+            "aliases": [
+                "roleUpsertPost"
+            ]
+        },
+        {
             "id": "getTenantGet",
             "name": "Get Tenant",
             "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}",
@@ -551,6 +971,18 @@
             "tag": "tenants",
             "aliases": [
                 "getTenantGet"
+            ]
+        },
+        {
+            "id": "seatsGetGet",
+            "name": "Get Tenant Seat Usage",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/seats",
+            "method_type": "GET",
+            "description": "Tenant: Get Seat Usage",
+            "auth": true,
+            "tag": "tenants",
+            "aliases": [
+                "seatsGetGet"
             ]
         },
         {
@@ -626,6 +1058,18 @@
             ]
         },
         {
+            "id": "getCanManageUserGet",
+            "name": "Get Can Manage User",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/can-manage",
+            "method_type": "GET",
+            "description": "v3 User Management: Can the caller manage this user",
+            "auth": true,
+            "tag": "users",
+            "aliases": [
+                "getCanManageUserGet"
+            ]
+        },
+        {
             "id": "getUserGet",
             "name": "Get User",
             "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}",
@@ -647,6 +1091,30 @@
             "tag": "users",
             "aliases": [
                 "listUsersGet"
+            ]
+        },
+        {
+            "id": "revalidateSelfPost",
+            "name": "Re-validate My Account",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/cognito-sync/self",
+            "method_type": "POST",
+            "description": "v3 User Management: Self-service Cognito revalidation (repair own account)",
+            "auth": true,
+            "tag": "users",
+            "aliases": [
+                "revalidateSelfPost"
+            ]
+        },
+        {
+            "id": "switchAuthModePost",
+            "name": "Switch User Auth Mode",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/auth-mode",
+            "method_type": "POST",
+            "description": "v3 User Management: Switch user auth mode (password <-> SSO)",
+            "auth": true,
+            "tag": "users",
+            "aliases": [
+                "switchAuthModePost"
             ]
         },
         {
@@ -683,6 +1151,18 @@
             "tag": "users",
             "aliases": [
                 "validateCognitoStatusGet"
+            ]
+        },
+        {
+            "id": "validateSelfPost",
+            "name": "Validate My Account",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/cognito-status/self",
+            "method_type": "POST",
+            "description": "v3 User Management: Self-service Cognito status validation (own account drift detection)",
+            "auth": true,
+            "tag": "users",
+            "aliases": [
+                "validateSelfPost"
             ]
         },
         {
@@ -782,6 +1262,30 @@
             ]
         },
         {
+            "id": "getExecutionDiagnosticsDetailGet",
+            "name": "Get Execution Diagnostics Detail",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/diagnostics-detail",
+            "method_type": "GET",
+            "description": "Execution Workflow: Diagnostics Detail - retrieves the full per-item issue/warning diagnostics for an execution inline (distinct from the diagnostics event timeline).",
+            "auth": true,
+            "tag": "workflow",
+            "aliases": [
+                "getExecutionDiagnosticsDetailGet"
+            ]
+        },
+        {
+            "id": "getExecutionDiagnosticsReconciliationGet",
+            "name": "Get Execution Diagnostics Reconciliation",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/diagnostics-reconciliation",
+            "method_type": "GET",
+            "description": "Execution Workflow: Diagnostics Reconciliation - reconciles an execution's CalculationRecords against the File records (DynamoDB/S3) they produced, surfacing tenant/owner divergence, partition split, S3-vs-DynamoDB count discrepancies, aggregator completion provenance, and any authorization-mismatch diagnostics. Strictly READ-ONLY.",
+            "auth": true,
+            "tag": "workflow",
+            "aliases": [
+                "getExecutionDiagnosticsReconciliationGet"
+            ]
+        },
+        {
             "id": "get_executions",
             "name": "Get Execution History",
             "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/executions",
@@ -831,6 +1335,18 @@
             ]
         },
         {
+            "id": "workflowExecutionPlotGet",
+            "name": "Get Execution Plot",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/plots/{item-id}",
+            "method_type": "GET",
+            "description": "Execution Outputs: gets one plot of an execution with all of its files.",
+            "auth": true,
+            "tag": "workflow",
+            "aliases": [
+                "workflowExecutionPlotGet"
+            ]
+        },
+        {
             "id": "workflowGetRootGet",
             "name": "Get Execution Root",
             "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/root",
@@ -856,6 +1372,18 @@
             ]
         },
         {
+            "id": "workflowExecutionTableGet",
+            "name": "Get Execution Table",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/tables/{item-id}",
+            "method_type": "GET",
+            "description": "Execution Outputs: gets one table of an execution with all of its files.",
+            "auth": true,
+            "tag": "workflow",
+            "aliases": [
+                "workflowExecutionTableGet"
+            ]
+        },
+        {
             "id": "workflowExecutionOutputsGet",
             "name": "List Execution Outputs",
             "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/outputs",
@@ -877,6 +1405,30 @@
             "tag": "workflow",
             "aliases": [
                 "workflowExecutionOutputTypeGet"
+            ]
+        },
+        {
+            "id": "workflowExecutionPlotsGet",
+            "name": "List Execution Plots",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/plots",
+            "method_type": "GET",
+            "description": "Execution Outputs: lists the individual plots of an execution, each with all of its files.",
+            "auth": true,
+            "tag": "workflow",
+            "aliases": [
+                "workflowExecutionPlotsGet"
+            ]
+        },
+        {
+            "id": "workflowExecutionTablesGet",
+            "name": "List Execution Tables",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/tables",
+            "method_type": "GET",
+            "description": "Execution Outputs: lists the individual tables of an execution, each with all of its files.",
+            "auth": true,
+            "tag": "workflow",
+            "aliases": [
+                "workflowExecutionTablesGet"
             ]
         },
         {

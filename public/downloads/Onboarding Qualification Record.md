@@ -22,7 +22,7 @@ This record documents the equivalent of an installation qualification (IQ): the 
 | Single sign-on configured and tested (if used) |  |  |
 | User roles assigned: standard users and administrators, per your access-control matrix |  |  |
 | API access verified with a valid authentication token for a test user |  |  |
-| Unauthenticated / invalid-token request correctly rejected (OQ-01/OQ-02 of [OQ Test Script](https://aplosanalytics.atlassian.net/wiki/spaces/CD/pages/543424514/OQ+Test+Script) ) |  |  |
+| Unauthenticated / invalid-token request correctly rejected (OQ-01/OQ-02 of OQ Test Script) |  |  |
 | Test users and test data created for OQ and PQ execution |  |  |
 | Aplos Validation Tool run; timestamped report generated and archived |  |  |
 | Traceability Matrix obtained and filed |  |  |
@@ -43,6 +43,7 @@ This record documents the equivalent of an installation qualification (IQ): the 
 
 ## Revision History
 
-| Version | Date | Author | Description of change | Approved by |
-| --- | --- | --- | --- | --- |
-| 1.0 | 16 December 2026 | Aplos Analytics | Initial release |  |
+| Version | Date | Author | Description of change |
+| --- | --- | --- | --- |
+| 1.0 |  | N Teuscher | Initial release |
+| 2.0 |  | N Teuscher | Update to formatting |

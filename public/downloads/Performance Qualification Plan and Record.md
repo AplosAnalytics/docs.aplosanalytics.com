@@ -14,9 +14,9 @@ State the intended use of Aplos NCA within your organization and reference the d
 
 ## 2. PQ Plan and Record
 
-| Ref. | Your requirement (URS) | Analysis scenario | Expected result | Result | Deviation | Decision |
+| Ref. | Requirement | Analysis scenario | Expected result | Result | Deviation | Decision |
 | --- | --- | --- | --- | --- | --- | --- |
-| PQ-01 |  |  |  |  |  |  |
+| PQ-01 | NCA parameter calculations match known results from the validation test. | Run the validation test | All 6 validation tests show pass. |  |  |  |
 | PQ-02 |  |  |  |  |  |  |
 | PQ-03 |  |  |  |  |  |  |
 | PQ-04 |  |  |  |  |  |  |
@@ -50,6 +50,7 @@ State the intended use of Aplos NCA within your organization and reference the d
 
 ## Revision History
 
-| Version | Date | Author | Description of change | Approved by |
-| --- | --- | --- | --- | --- |
-| 1.0 | 16 December 2026 | Aplos Analytics | Initial release |  |
+| Version | Date | Author | Description of change |
+| --- | --- | --- | --- |
+| 1.0 |  | N Teuscher | Initial release |
+| 2.0 |  | N Teuscher | Updated formatting added examples |

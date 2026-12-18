@@ -47,6 +47,8 @@ Record any deviation observed during execution, its assessment, and its resoluti
 
 ## Revision History
 
-| Version | Date | Author | Description of change | Approved by |
-| --- | --- | --- | --- | --- |
-| 1.0 | 16 December 2026 | Aplos Analytics | Initial release |  |
+| Version | Date | Author | Description of change |
+| --- | --- | --- | --- |
+| 1.0 |  | N Teuscher | Initial release |
+| 2.0 |  | N Teuscher | Updates to formatting |
+|  |  |  |  |

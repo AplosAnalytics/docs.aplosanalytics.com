@@ -1359,6 +1359,18 @@
             ]
         },
         {
+            "id": "workflowExecutionStatisticalContrastGet",
+            "name": "Get Execution Statistical Contrast",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/statistical-contrasts/{item-id}",
+            "method_type": "GET",
+            "description": "Execution Outputs: gets one statistical contrast of an execution with all of its files.",
+            "auth": true,
+            "tag": "workflow",
+            "aliases": [
+                "workflowExecutionStatisticalContrastGet"
+            ]
+        },
+        {
             "id": "get_status",
             "name": "Get Execution Status",
             "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/status",
@@ -1417,6 +1429,18 @@
             "tag": "workflow",
             "aliases": [
                 "workflowExecutionPlotsGet"
+            ]
+        },
+        {
+            "id": "workflowExecutionStatisticalContrastsGet",
+            "name": "List Execution Statistical Contrasts",
+            "path": "https://api.<tenant>.aplos-nca.com/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/statistical-contrasts",
+            "method_type": "GET",
+            "description": "Execution Outputs: lists the individual statistical contrasts of an execution, each with all of its files.",
+            "auth": true,
+            "tag": "workflow",
+            "aliases": [
+                "workflowExecutionStatisticalContrastsGet"
             ]
         },
         {

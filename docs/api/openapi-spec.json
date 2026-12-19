@@ -8925,6 +8925,195 @@
         }
       }
     },
+    "/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/statistical-contrasts/{item-id}": {
+      "get": {
+        "operationId": "workflowExecutionStatisticalContrastGet",
+        "x-display-name": "Get Execution Statistical Contrast",
+        "summary": "Execution Outputs: gets one statistical contrast of an execution with all of its files.",
+        "tags": [
+          "workflow"
+        ],
+        "x-permissions": [
+          {
+            "dynamodb": "read",
+            "table": "{{DYNAMODB_APP_TABLE_NAME}}"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tenant-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "execution-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "item-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "CognitoJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/SuccessEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/ExecutionOutputItem"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/statistical-contrasts": {
+      "get": {
+        "operationId": "workflowExecutionStatisticalContrastsGet",
+        "x-display-name": "List Execution Statistical Contrasts",
+        "summary": "Execution Outputs: lists the individual statistical contrasts of an execution, each with all of its files.",
+        "tags": [
+          "workflow"
+        ],
+        "x-permissions": [
+          {
+            "dynamodb": "read",
+            "table": "{{DYNAMODB_APP_TABLE_NAME}}"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tenant-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "execution-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "CognitoJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/SuccessEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/PaginationEnvelope"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "statistical_contrasts": {
+                                  "type": "array",
+                                  "items": {
+                                    "$ref": "#/components/schemas/ExecutionOutputItem"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
     "/v3/tenants/{tenant-id}/users/{user-id}/executions/{execution-id}/tables/{item-id}": {
       "get": {
         "operationId": "workflowExecutionTableGet",
@@ -9750,7 +9939,7 @@
       },
       "AnalysisQueueRequest": {
         "type": "object",
-        "description": "Request body to queue a workflow for processing. The body carries an entry point plus exactly one workflow-config block that determines the workflow type: `calculation` (NCA analysis), `data_cleaning`, `custom_calculations`, `custom_plots`, `custom_tables`, or `custom_reports`. The entry point is `fileId` for a fresh file-based run (analysis, data-cleaning) or `parentExecutionId` for a run that chains off a prior execution. The custom_calculations step may additionally take the optional rule-backed sibling sets `pk_fit_results_calculations` and `pk_fit_prediction_calculations` (`pkFitResultsCalculations` / `pkFitPredictionCalculations` on the wire); any combination of the three is valid. See the named examples for a full body per workflow type. Fields are intentionally open (additionalProperties) because the config blocks evolve independently of this envelope; block schemas are code-driven from each owning module's Block_Schema_Export, falling back to a loose object where a module has not yet published one.",
+        "description": "Request body to queue a workflow for processing. The body carries an entry point plus exactly one workflow-config block that determines the workflow type: `calculation` (NCA analysis), `data_cleaning`, `custom_calculations`, `custom_plots`, `custom_tables`, `statistical_contrast`, or `custom_reports`. The entry point is `fileId` for a fresh file-based run (analysis, data-cleaning) or `parentExecutionId` for a run that chains off a prior execution. The custom_calculations step may additionally take the optional rule-backed sibling sets `pk_fit_results_calculations` and `pk_fit_prediction_calculations` (`pkFitResultsCalculations` / `pkFitPredictionCalculations` on the wire); any combination of the three is valid. See the named examples for a full body per workflow type. Fields are intentionally open (additionalProperties) because the config blocks evolve independently of this envelope; block schemas are code-driven from each owning module's Block_Schema_Export, falling back to a loose object where a module has not yet published one.",
         "properties": {
           "fileId": {
             "type": "string",
@@ -9758,7 +9947,7 @@
           },
           "parentExecutionId": {
             "type": "string",
-            "description": "Entry point for a chained run (custom_calculations, custom_plots, custom_tables, custom_reports): the execution this run builds on. Mutually exclusive with fileId."
+            "description": "Entry point for a chained run (custom_calculations, custom_plots, custom_tables, statistical_contrast, custom_reports): the execution this run builds on. Mutually exclusive with fileId."
           },
           "name": {
             "type": "string",
@@ -10644,6 +10833,11 @@
               }
             },
             "additionalProperties": true
+          },
+          "statistical_contrast": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Statistical contrasts (NE-1019), a Post Processing step that chains off a prior execution. Shape: {contrasts: [...]}. Each contrast is self-describing by its `type` (average_bioequivalence first) and carries a unique `id`, a `source` file reference and the settings of its type. Plots, tables and statistical contrasts can be combined in one request. A schema endpoint will replace this loose block when the CDN schema ships."
           },
           "custom_report": {
             "type": "object",
@@ -11598,7 +11792,7 @@
       },
       "ExecutionOutputItem": {
         "type": "object",
-        "description": "One generated plot or table of an execution (a \"group\"). It owns ALL of the files generated for it (image, csv, json, html, markdown, ...), each listed in `files`. Download a file with the platform file endpoint `GET /v3/tenants/{tenant-id}/users/{user-id}/files/{file-id}/download-url`, using the `fileId` listed on the item. Authored from the ExecutionOutputItem record as returned by the execution output items API (a test pins the exact field set).",
+        "description": "One generated plot, table or statistical contrast of an execution (a \"group\"). It owns ALL of the files generated for it (image, csv, json, html, markdown, ...), each listed in `files`. Download a file with the platform file endpoint `GET /v3/tenants/{tenant-id}/users/{user-id}/files/{file-id}/download-url`, using the `fileId` listed on the item. Authored from the ExecutionOutputItem record as returned by the execution output items API (a test pins the exact field set).",
         "properties": {
           "id": {
             "type": "string",
@@ -11612,12 +11806,13 @@
             "type": "string",
             "enum": [
               "custom_plots",
-              "custom_tables"
+              "custom_tables",
+              "statistical_contrast"
             ]
           },
           "itemId": {
             "type": "string",
-            "description": "The plot or table id assigned by the engine; the `{item-id}` path segment."
+            "description": "The plot, table or statistical contrast id assigned by the engine; the `{item-id}` path segment."
           },
           "title": {
             "type": "string",
@@ -11626,7 +11821,7 @@
           "itemType": {
             "type": "string",
             "nullable": true,
-            "description": "The plot type (for plots), or `table`."
+            "description": "The plot type (for plots), `table`, or the contrast type (for statistical contrasts, e.g. `average_bioequivalence`)."
           },
           "status": {
             "type": "string",
